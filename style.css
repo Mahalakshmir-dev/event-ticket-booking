@@ -1,0 +1,239 @@
+```css
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #ffdde1, #d9e7ff, #e8d5ff);
+    min-height: 100vh;
+    color: #29204a;
+    font-weight: 600;
+}
+
+/* Header */
+header {
+    background: linear-gradient(120deg, #480ca8, #7209b7, #f72585);
+    color: #ffffff;
+    padding: 30px 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px #6a11cb55;
+}
+
+header h1 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 5px #25004d;
+}
+
+/* Navigation */
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 8px;
+    padding: 10px 18px;
+    display: inline-block;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #ffdd00;
+    color: #480ca8;
+    transform: scale(1.1);
+}
+
+/* Main Content */
+.main {
+    padding: 50px 25px;
+    min-height: 400px;
+    text-align: center;
+}
+
+.main h2 {
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #7209b7, #f72585, #4361ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+/* Form Box */
+.form-box {
+    background: #ffffff;
+    width: 430px;
+    max-width: 100%;
+    padding: 30px;
+    margin: 25px auto;
+    border-radius: 20px;
+    text-align: left;
+    border: 3px solid #c77dff;
+    box-shadow: 0 10px 30px #7209b733;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 18px;
+    color: #7209b7;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+/* Input Fields */
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 2px solid #d8b4fe;
+    border-radius: 10px;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: #f72585;
+    box-shadow: 0 0 10px #f7258544;
+}
+
+/* Buttons */
+button, .btn {
+    background: linear-gradient(90deg, #f72585, #7209b7);
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 30px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px #7209b744;
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    background: linear-gradient(90deg, #4361ee, #f72585);
+    transform: translateY(-4px);
+}
+
+/* Table */
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px #7209b733;
+}
+
+th, td {
+    border: 1px solid #e9d5ff;
+    padding: 14px;
+    text-align: center;
+    font-weight: 700;
+}
+
+th {
+    background: linear-gradient(90deg, #480ca8, #f72585);
+    color: white;
+    font-weight: 900;
+    font-size: 15px;
+}
+
+tr:nth-child(even) {
+    background: #f7efff;
+}
+
+tr:hover {
+    background: #ffe0f0;
+}
+
+/* Ticket */
+.ticket {
+    width: 430px;
+    max-width: 100%;
+    background: #ffffff;
+    padding: 30px;
+    margin: 30px auto;
+    border: 3px dashed #f72585;
+    border-radius: 18px;
+    text-align: left;
+    box-shadow: 0 10px 25px #7209b733;
+}
+
+.ticket h2 {
+    text-align: center;
+    color: #f72585;
+    font-weight: 900;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.ticket p {
+    padding: 12px;
+    border-bottom: 2px dashed #e9d5ff;
+    font-weight: 700;
+    color: #480ca8;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(90deg, #480ca8, #7209b7, #f72585);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav a {
+        margin: 4px;
+        padding: 8px 12px;
+    }
+
+    .main {
+        padding: 25px 12px;
+    }
+
+    .form-box {
+        width: 100%;
+    }
+
+    table {
+        font-size: 11px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
+```

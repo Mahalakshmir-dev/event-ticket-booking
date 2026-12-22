@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Ticket Booking</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>Event Ticket Booking System</h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/book">Book Tickets</a>
+        <a href="/view">View Bookings</a>
+    </nav>
+</header>
+
+<div class="main">
+
+{% if page == 'home' %}
+
+    <h1>Welcome to Event Ticket Booking</h1>
+    <p>Book your favourite event tickets easily!</p>
+    <a href="/book" class="btn">Book Tickets</a>
+
+{% elif page == 'book' %}
+
+    <div class="form-box">
+        <h2>Ticket Booking Form</h2>
+
+        <form action="/save" method="POST">
+
+            <label>Customer Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" required>
+
+            <label>Select Event</label>
+            <select name="event_name" required>
+                <option value="">Select Event</option>
+                <option>Music Concert</option>
+                <option>Dance Show</option>
+                <option>Sports Event</option>
+                <option>Tech Conference</option>
+            </select>
+
+            <label>Number of Tickets</label>
+            <input type="number" name="tickets" min="1" required>
+
+            <button type="submit">Book Tickets</button>
+
+        </form>
+    </div>
+
+{% elif page == 'view' %}
+
+    <h2>All Ticket Bookings</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Event</th>
+            <th>Tickets</th>
+            <th>Action</th>
+        </tr>
+
+        {% for row in bookings %}
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.email }}</td>
+            <td>{{ row.phone }}</td>
+            <td>{{ row.event_name }}</td>
+            <td>{{ row.tickets }}</td>
+
+            <td>
+                <a href="/edit/{{ row.id }}">Edit</a>
+
+                <form action="/delete/{{ row.id }}"
+                      method="POST"
+                      style="display:inline;"
+                      onsubmit="return confirm('Delete booking?')">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+{% elif page == 'edit' %}
+
+    <div class="form-box">
+        <h2>Edit Booking</h2>
+
+        <form action="/update/{{ booking.id }}" method="POST">
+
+            <label>Name</label>
+            <input type="text" name="name"
+                   value="{{ booking.name }}" required>
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   value="{{ booking.email }}" required>
+
+            <label>Phone</label>
+            <input type="text" name="phone"
+                   value="{{ booking.phone }}" required>
+
+            <label>Event Name</label>
+            <input type="text" name="event_name"
+                   value="{{ booking.event_name }}" required>
+
+            <label>Tickets</label>
+            <input type="number" name="tickets"
+                   value="{{ booking.tickets }}" min="1" required>
+
+            <button type="submit">Update Booking</button>
+
+        </form>
+    </div>
+
+{% elif page == 'ticket' %}
+
+    <div class="ticket">
+        <h2>Booking Successful!</h2>
+        <h3>Event Ticket</h3>
+
+        <p>Booking ID: {{ booking.id }}</p>
+        <p>Customer Name: {{ booking.name }}</p>
+        <p>Email: {{ booking.email }}</p>
+        <p>Phone: {{ booking.phone }}</p>
+        <p>Event: {{ booking.event_name }}</p>
+        <p>Number of Tickets: {{ booking.tickets }}</p>
+
+        <h3>Thank You!</h3>
+
+        <button onclick="window.print()">Print Ticket</button>
+        <a href="/" class="btn">Home</a>
+    </div>
+
+{% endif %}
+
+</div>
+
+<footer>
+    <p>Event Ticket Booking System</p>
+</footer>
+
+</body>
+</html>
